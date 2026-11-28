@@ -1,0 +1,31 @@
+# Local environment and credentials
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python environments, bytecode, and test caches
+.venv/
+.venv*/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend dependencies and generated output
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Local database and uploaded student files
+backend/*.db
+backend/*.db-*
+backend/uploads/
+
+# Local editor and operating-system files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log

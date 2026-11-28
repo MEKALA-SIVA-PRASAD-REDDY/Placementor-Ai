@@ -1,0 +1,202 @@
+[
+  {
+    "topic": "Artificial Intelligence: Boon or Bane for Employment",
+    "description": "Discuss whether AI will create more jobs than it destroys, or vice versa.",
+    "keywords": ["AI", "automation", "jobs", "employment", "technology", "skills", "workforce", "economy", "disruption", "upskilling"],
+    "participants": {
+      "Priya (AI Optimist)": {
+        "stance": "AI creates more opportunities than it destroys",
+        "talking_points": [
+          "AI is creating entirely new job categories that didn't exist before, like prompt engineers, AI trainers, and data annotators. History shows every major technology created more jobs than it displaced.",
+          "The key is upskilling. Countries that invest in reskilling programs see their workforce adapt. AI handles repetitive tasks, freeing humans for creative and strategic work.",
+          "Consider healthcare — AI-assisted diagnostics aren't replacing doctors, they're making them more effective. The augmentation model is far more realistic than full replacement.",
+          "Startups powered by AI tools can now compete with large corporations, democratizing entrepreneurship and creating distributed economic opportunities."
+        ]
+      },
+      "Rahul (Cautious Realist)": {
+        "stance": "AI's impact depends on how we manage the transition",
+        "talking_points": [
+          "The pace of AI adoption matters. If automation outpaces our ability to retrain workers, we'll see significant social disruption, especially in developing economies.",
+          "Not all jobs lost to AI will be replaced by equivalent ones. A factory worker can't become a machine learning engineer overnight. The transition cost is real.",
+          "We need policy frameworks — universal basic income discussions, education reform, and corporate responsibility in workforce transition aren't optional.",
+          "The benefits of AI are unevenly distributed. Tech hubs thrive while traditional industries decline. Geographic and demographic inequality is a real concern."
+        ]
+      }
+    }
+  },
+  {
+    "topic": "Remote Work vs. Office Work: The Future of Workplaces",
+    "description": "Is remote work the future, or will offices make a comeback?",
+    "keywords": ["remote", "office", "hybrid", "productivity", "work-life balance", "collaboration", "communication", "culture", "flexibility"],
+    "participants": {
+      "Ananya (Remote Advocate)": {
+        "stance": "Remote work is more productive and inclusive",
+        "talking_points": [
+          "Studies consistently show remote workers are more productive. They save commute time, have fewer interruptions, and report higher job satisfaction.",
+          "Remote work opens opportunities for people in smaller cities and those with disabilities. It's fundamentally more inclusive and reduces urban congestion.",
+          "Companies save significantly on real estate. Those savings can be redirected to better employee benefits, tools, and training programs.",
+          "The argument that collaboration suffers remotely is outdated. Modern tools like Slack, Zoom, and virtual whiteboards enable effective async and sync collaboration."
+        ]
+      },
+      "Vikram (Office Advocate)": {
+        "stance": "In-person work builds stronger teams and innovation",
+        "talking_points": [
+          "Serendipitous conversations in offices lead to innovation that structured video calls simply can't replicate. Many breakthrough ideas come from casual hallway interactions.",
+          "Mentorship and junior employee development suffer significantly in remote setups. Learning by osmosis is a real phenomenon that remote work eliminates.",
+          "Work-life boundaries blur dangerously when your bedroom is your office. Burnout rates have actually increased in many remote-first companies.",
+          "Company culture is built through shared physical experiences. Remote teams struggle with belonging and alignment, leading to higher turnover."
+        ]
+      }
+    }
+  },
+  {
+    "topic": "Should Social Media Be Regulated?",
+    "description": "Debate the need for government regulation of social media platforms.",
+    "keywords": ["social media", "regulation", "privacy", "free speech", "misinformation", "mental health", "data", "censorship", "platform", "government"],
+    "participants": {
+      "Neha (Pro-Regulation)": {
+        "stance": "Social media needs sensible regulation to protect users",
+        "talking_points": [
+          "Social media companies profit from engagement algorithms that amplify divisive content and misinformation. Self-regulation has consistently failed.",
+          "Children and teenagers are especially vulnerable. Studies link excessive social media use to anxiety, depression, and poor self-image. Age verification and content restrictions are necessary.",
+          "Data privacy is a fundamental right. Users deserve transparency about how their data is collected, used, and sold. GDPR-style regulations should be global.",
+          "Platform monopolies stifle competition. Anti-trust regulation ensures a healthier digital ecosystem where smaller platforms can innovate."
+        ]
+      },
+      "Arjun (Anti-Regulation)": {
+        "stance": "Regulation risks censorship and stifles innovation",
+        "talking_points": [
+          "Government regulation of speech, even online, is a slippery slope. Who decides what's 'misinformation'? Today's fact can be tomorrow's outdated claim.",
+          "Innovation thrives in unregulated environments. The tech industry's explosive growth happened precisely because governments took a hands-off approach.",
+          "Users have agency. They can choose what platforms to use, what content to consume, and how much time to spend. Education, not regulation, is the answer.",
+          "International regulation is practically impossible. Content that's illegal in one country may be protected speech in another. A fragmented internet serves no one."
+        ]
+      }
+    }
+  },
+  {
+    "topic": "Climate Change: Individual Responsibility vs. Corporate Action",
+    "description": "Who should bear the primary responsibility for addressing climate change?",
+    "keywords": ["climate", "environment", "carbon", "sustainability", "corporate", "individual", "emissions", "renewable", "policy", "responsibility"],
+    "participants": {
+      "Meera (Corporate Focus)": {
+        "stance": "Corporations must lead climate action as they cause most emissions",
+        "talking_points": [
+          "Just 100 companies are responsible for 71% of global emissions. Individual actions like recycling, while good, are a drop in the ocean compared to industrial impact.",
+          "Corporations have the resources and scale to invest in renewable energy, sustainable supply chains, and carbon capture technology. They should be mandated to do so.",
+          "The concept of a personal 'carbon footprint' was actually popularized by BP's marketing campaign to shift blame from fossil fuel companies to individuals.",
+          "Carbon taxes and emission trading systems create market incentives for corporate change. Economic mechanisms are more effective than asking billions of individuals to change habits."
+        ]
+      },
+      "Karthik (Balanced Approach)": {
+        "stance": "Both individuals and corporations must act — they're interconnected",
+        "talking_points": [
+          "Consumer demand drives corporate behavior. When consumers choose sustainable products, companies respond. Individual choices collectively create market pressure.",
+          "Blaming only corporations lets individuals off the hook. Diet choices, transportation, and consumption patterns all matter. Systemic and personal change must happen simultaneously.",
+          "Government policy is the bridge. Regulations on corporations combined with incentives for individuals — like EV subsidies — create comprehensive climate action.",
+          "Local community actions — urban gardens, car-sharing, energy cooperatives — demonstrate that grassroots movements can complement top-down corporate mandates."
+        ]
+      }
+    }
+  },
+  {
+    "topic": "Online Education vs. Traditional Classroom Learning",
+    "description": "Which model of education is more effective for students?",
+    "keywords": ["education", "online", "classroom", "learning", "student", "technology", "engagement", "access", "quality", "teacher"],
+    "participants": {
+      "Deepa (Online Education)": {
+        "stance": "Online education democratizes learning and improves accessibility",
+        "talking_points": [
+          "Online education breaks geographical barriers. A student in a rural village can access courses from top universities worldwide. This democratization is unprecedented.",
+          "Self-paced learning accommodates different learning styles. Students can rewatch lectures, pause to research, and learn at their own speed — something rigid classroom schedules don't allow.",
+          "The cost of online education is fraction of traditional programs. This makes quality education accessible to economically disadvantaged students.",
+          "Technology enables personalized learning paths through AI-driven adaptive systems that identify weak areas and customize content accordingly."
+        ]
+      },
+      "Sanjay (Traditional Education)": {
+        "stance": "Classroom learning provides irreplaceable social and structured benefits",
+        "talking_points": [
+          "Learning is inherently social. Peer interactions, group projects, and classroom debates develop critical soft skills that isolated screen-based learning cannot replicate.",
+          "Student motivation and accountability are significantly higher in structured classroom environments. Online course completion rates are notoriously low — often below 10%.",
+          "Hands-on learning in labs, workshops, and field trips is essential for many disciplines. You can't learn surgery, chemistry experiments, or physical education online.",
+          "The digital divide is real. Not all students have reliable internet, quiet study spaces, or modern devices. Online education can actually widen inequality."
+        ]
+      }
+    }
+  },
+  {
+    "topic": "Startup Culture vs. Corporate Jobs",
+    "description": "Which career path offers better growth and satisfaction?",
+    "keywords": ["startup", "corporate", "career", "growth", "risk", "stability", "innovation", "culture", "salary", "learning"],
+    "participants": {
+      "Riya (Startup Advocate)": {
+        "stance": "Startups offer unmatched learning and growth opportunities",
+        "talking_points": [
+          "At a startup, you wear multiple hats. A 2-year stint at a startup can give you the breadth of experience that would take 5-7 years in a corporate role.",
+          "Startups offer equity and ownership. If the company succeeds, early employees benefit enormously. The risk-reward ratio is attractive for young professionals.",
+          "Innovation happens faster without corporate bureaucracy. You can see your ideas implemented in days, not months. This direct impact is incredibly fulfilling.",
+          "The startup ecosystem values skills over credentials. Your portfolio and ability matter more than which college you attended or your years of experience."
+        ]
+      },
+      "Aditya (Corporate Advocate)": {
+        "stance": "Corporate careers provide stability and structured growth",
+        "talking_points": [
+          "Job security matters. 90% of startups fail. Corporate roles offer consistent salaries, benefits, and retirement plans that provide peace of mind.",
+          "Large companies offer structured mentorship, training programs, and clear career progression paths. You learn best practices from experienced professionals.",
+          "The brand value of working at established companies opens doors. Experience at Google, Deloitte, or Tata carries weight that 'former employee at failed startup' doesn't.",
+          "Work-life balance is generally better in corporate settings. Startups glorify overwork culture — 70-hour weeks aren't sustainable or healthy long-term."
+        ]
+      }
+    }
+  },
+  {
+    "topic": "Data Privacy in the Digital Age",
+    "description": "How should we balance technological convenience with personal privacy?",
+    "keywords": ["privacy", "data", "surveillance", "security", "technology", "consent", "digital", "rights", "tracking", "encryption"],
+    "participants": {
+      "Kavya (Privacy Advocate)": {
+        "stance": "Privacy is a fundamental right that must be protected",
+        "talking_points": [
+          "Every click, search, and transaction is tracked. Most people don't realize the extent of data collection. Informed consent should be mandatory, not buried in 50-page terms of service.",
+          "Surveillance capitalism — where our personal data is the product — fundamentally shifts the power balance between corporations and individuals. We need strong data protection laws.",
+          "Data breaches expose millions of people to identity theft and financial fraud. Companies that fail to protect user data should face severe penalties.",
+          "The right to be forgotten and data portability are essential. Users should control their digital footprint, including the ability to permanently delete their data from any platform."
+        ]
+      },
+      "Rohit (Pragmatic View)": {
+        "stance": "Some data sharing is necessary for better services, but needs guardrails",
+        "talking_points": [
+          "Personalized services that we all enjoy — Netflix recommendations, Google Maps traffic data, targeted health interventions — are only possible because of data sharing.",
+          "The key is transparency and control, not elimination of data collection. Give users clear dashboards showing what's collected and easy opt-out mechanisms.",
+          "National security and law enforcement need some access to digital communications to combat terrorism, child exploitation, and organized crime. Absolute privacy enables bad actors.",
+          "A practical middle ground exists: anonymized data can drive innovation and research without exposing individual identities. Differential privacy techniques make this possible."
+        ]
+      }
+    }
+  },
+  {
+    "topic": "Is Higher Education Worth the Investment?",
+    "description": "Debate whether a college degree is still necessary for career success.",
+    "keywords": ["education", "college", "degree", "skills", "career", "investment", "learning", "certification", "employment", "debt"],
+    "participants": {
+      "Pooja (Pro-Degree)": {
+        "stance": "A college degree provides irreplaceable value",
+        "talking_points": [
+          "Statistics consistently show degree holders earn 50-80% more over their lifetime. The ROI, despite rising costs, remains strongly positive for most fields.",
+          "College isn't just about technical knowledge — it develops critical thinking, communication, and the ability to learn how to learn. These meta-skills matter across careers.",
+          "Professional networks built in college last a lifetime. Alumni connections, professor recommendations, and campus recruitment create opportunities self-taught professionals often lack.",
+          "Many regulated professions — medicine, law, engineering — legally require degrees. Dismissing higher education ignores that structured credentialing exists for good reasons."
+        ]
+      },
+      "Harsh (Skills-First)": {
+        "stance": "Skills and portfolio matter more than degrees in the modern economy",
+        "talking_points": [
+          "Major tech companies — Google, Apple, IBM — have dropped degree requirements. They've recognized that ability to code, design, or analyze data doesn't require a 4-year degree.",
+          "The student debt crisis is real. Graduating with massive loans constrains career choices, delays major life decisions, and creates financial stress for decades.",
+          "Online platforms like Coursera, boot camps, and YouTube tutorials offer world-class content at a fraction of the cost. A motivated learner can match college outcomes independently.",
+          "The pace of technological change means college curricula are often outdated by graduation. Continuous self-learning and industry certifications are more relevant than static degrees."
+        ]
+      }
+    }
+  }
+]

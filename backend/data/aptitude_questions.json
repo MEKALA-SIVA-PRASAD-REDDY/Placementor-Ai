@@ -1,0 +1,158 @@
+{
+  "quantitative": [
+    {
+      "id": 1,
+      "question": "A train running at the speed of 60 km/hr crosses a pole in 9 seconds. What is the length of the train?",
+      "options": ["120 metres", "180 metres", "324 metres", "150 metres"],
+      "correct_answer": "150 metres",
+      "difficulty": "medium",
+      "explanation": "Speed = 60 * (5/18) m/sec = 50/3 m/sec. Length = Speed * Time = (50/3) * 9 = 150 metres."
+    },
+    {
+      "id": 2,
+      "question": "Two numbers are respectively 20% and 50% more than a third number. The ratio of the two numbers is:",
+      "options": ["2:5", "3:5", "4:5", "6:7"],
+      "correct_answer": "4:5",
+      "difficulty": "medium",
+      "explanation": "Let the third number be x. Then, first number = 120% of x = 120x/100 = 6x/5. Second number = 150% of x = 150x/100 = 3x/2. Ratio = (6x/5) : (3x/2) = 12:15 = 4:5."
+    },
+    {
+      "id": 3,
+      "question": "A sum of money at simple interest amounts to Rs. 815 in 3 years and to Rs. 854 in 4 years. The sum is:",
+      "options": ["Rs. 650", "Rs. 690", "Rs. 698", "Rs. 700"],
+      "correct_answer": "Rs. 698",
+      "difficulty": "medium",
+      "explanation": "S.I. for 1 year = 854 - 815 = Rs. 39. S.I. for 3 years = 39 * 3 = Rs. 117. Principal = 815 - 117 = Rs. 698."
+    },
+    {
+      "id": 4,
+      "question": "If A completes a work in 10 days and B completes the same work in 15 days, in how many days can they complete it together?",
+      "options": ["5 days", "6 days", "7 days", "8 days"],
+      "correct_answer": "6 days",
+      "difficulty": "easy",
+      "explanation": "A's 1 day work = 1/10. B's 1 day work = 1/15. (A+B)'s 1 day work = 1/10 + 1/15 = 5/30 = 1/6. Therefore, they will complete the work in 6 days."
+    },
+    {
+      "id": 5,
+      "question": "The cost price of 20 articles is the same as the selling price of x articles. If the profit is 25%, then the value of x is:",
+      "options": ["15", "16", "18", "25"],
+      "correct_answer": "16",
+      "difficulty": "hard",
+      "explanation": "Let C.P. of each article be Re. 1 C.P. of x articles = Rs. x. S.P. of x articles = Rs. 20. Profit = Rs. (20 - x). Profit% = ((20 - x) / x) * 100 = 25. Therefore, 2000 - 100x = 25x => 125x = 2000 => x = 16."
+    }
+  ],
+  "logical": [
+    {
+      "id": 101,
+      "question": "Find the missing number in the series: 3, 7, 15, 31, 63, ...",
+      "options": ["92", "115", "127", "131"],
+      "correct_answer": "127",
+      "difficulty": "medium",
+      "explanation": "The pattern is *2 + 1. (3*2+1=7, 7*2+1=15, 15*2+1=31, 31*2+1=63, 63*2+1=127)"
+    },
+    {
+      "id": 102,
+      "question": "Pointing to a photograph of a boy, Suresh said, 'He is the son of the only son of my mother.' How is Suresh related to that boy?",
+      "options": ["Brother", "Uncle", "Cousin", "Father"],
+      "correct_answer": "Father",
+      "difficulty": "medium",
+      "explanation": "The only son of Suresh's mother is Suresh himself. So, the boy is the son of Suresh. Hence, Suresh is the father."
+    },
+    {
+      "id": 103,
+      "question": "If NOIDA is written as OPJEB, then what will be the code for DELHI?",
+      "options": ["EFMIJ", "EFMIK", "EFMJI", "EFMIH"],
+      "correct_answer": "EFMIJ",
+      "difficulty": "easy",
+      "explanation": "Each letter is shifted by +1. D->E, E->F, L->M, H->I, I->J."
+    },
+    {
+      "id": 104,
+      "question": "SCD, TEF, UGH, ____, WKL",
+      "options": ["CMN", "UJI", "VIJ", "IJT"],
+      "correct_answer": "VIJ",
+      "difficulty": "easy",
+      "explanation": "First letter: S, T, U, V, W (consecutive). Second/Third: CD, EF, GH, IJ, KL (consecutive pairs)."
+    },
+    {
+      "id": 105,
+      "question": "Six people A, B, C, D, E, F are sitting in a circle facing the center. C is between A and F. B is two places to the right of E. D is between B and A. Who is sitting opposite to D?",
+      "options": ["C", "F", "E", "A"],
+      "correct_answer": "F",
+      "difficulty": "hard",
+      "explanation": "Drawing the circle satisfying all conditions: F, E, B, D, A, C (clockwise). F is opposite to D."
+    }
+  ],
+  "verbal": [
+    {
+      "id": 201,
+      "question": "Choose the word which is most nearly the SAME in meaning to the word 'OBSTINATE'.",
+      "options": ["Stubborn", "Pretty", "Silly", "Clever"],
+      "correct_answer": "Stubborn",
+      "difficulty": "easy",
+      "explanation": "Obstinate means stubbornly refusing to change one's opinion or chosen course of action."
+    },
+    {
+      "id": 202,
+      "question": "Choose the correctly spelled word.",
+      "options": ["Accomodation", "Accommodation", "Acommodation", "Acomodation"],
+      "correct_answer": "Accommodation",
+      "difficulty": "medium",
+      "explanation": "Accommodation has two c's and two m's."
+    },
+    {
+      "id": 203,
+      "question": "Complete the sentence: Despite his initial _____, he eventually agreed to help us.",
+      "options": ["enthusiasm", "reluctance", "eagerness", "willingness"],
+      "correct_answer": "reluctance",
+      "difficulty": "medium",
+      "explanation": "'Despite' implies a contrast. Since he 'eventually agreed', his initial state must have been unwillingness or reluctance."
+    },
+    {
+      "id": 204,
+      "question": "Which of the following is an antonym for 'DILIGENT'?",
+      "options": ["Hardworking", "Careful", "Lazy", "Attentive"],
+      "correct_answer": "Lazy",
+      "difficulty": "easy",
+      "explanation": "Diligent means having or showing care and conscientiousness in one's work or duties. Lazy is the opposite."
+    },
+    {
+      "id": 205,
+      "question": "Identify the part with an error: 'Neither the manager (A) / nor the employees (B) / was aware of the change (C) / in the schedule (D).'",
+      "options": ["A", "B", "C", "D"],
+      "correct_answer": "C",
+      "difficulty": "hard",
+      "explanation": "In 'neither...nor' constructs, the verb agrees with the subject closest to it. Since 'employees' is plural, the verb should be 'were', not 'was'. Therefore, the error is in part C."
+    }
+  ],
+  "data-interpretation": [
+    {
+      "id": 301,
+      "question": "A table shows that a team completed 120 tasks in January and 150 in February. By what percentage did completed tasks increase?",
+      "options": ["20%", "25%", "30%", "35%"],
+      "correct_answer": "25%",
+      "difficulty": "easy",
+      "explanation": "Increase = 150 − 120 = 30 tasks. Percentage increase = (30 / 120) × 100 = 25%.",
+      "topic_id": "tables",
+      "subtopic": "Percentage comparison",
+      "question_type": "multiple_choice",
+      "estimated_seconds": 60,
+      "exam_tags": ["general-placement"],
+      "provenance": "Original practice question."
+    },
+    {
+      "id": 302,
+      "question": "A pie chart represents 240 applicants. If 30% selected the software role, how many applicants selected it?",
+      "options": ["60", "72", "80", "90"],
+      "correct_answer": "72",
+      "difficulty": "easy",
+      "explanation": "30% of 240 = (30 / 100) × 240 = 72 applicants.",
+      "topic_id": "pie-charts",
+      "subtopic": "Percentage-based chart reading",
+      "question_type": "multiple_choice",
+      "estimated_seconds": 45,
+      "exam_tags": ["general-placement"],
+      "provenance": "Original practice question."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "PlaceMentor",
+  "short_name": "PlaceMentor",
+  "description": "Campus placement preparation and management",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

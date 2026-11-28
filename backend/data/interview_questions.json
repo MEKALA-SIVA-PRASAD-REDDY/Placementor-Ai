@@ -1,0 +1,199 @@
+{
+  "general": [
+    {
+      "id": 1,
+      "question": "Tell me about yourself.",
+      "category": "HR",
+      "key_points": ["professional background", "relevant experience", "career goals", "what makes you a good fit"],
+      "expected_concepts": ["education", "experience", "skills", "goals"]
+    },
+    {
+      "id": 2,
+      "question": "What are your strengths and weaknesses?",
+      "category": "HR",
+      "key_points": ["specific strengths with examples", "genuine weakness with improvement plan", "self-awareness"],
+      "expected_concepts": ["strength", "weakness", "example", "improvement"]
+    },
+    {
+      "id": 3,
+      "question": "Where do you see yourself in 5 years?",
+      "category": "HR",
+      "key_points": ["career growth", "alignment with company", "realistic ambitions", "continuous learning"],
+      "expected_concepts": ["career", "growth", "learning", "role"]
+    },
+    {
+      "id": 4,
+      "question": "Why should we hire you?",
+      "category": "HR",
+      "key_points": ["unique value proposition", "relevant skills", "cultural fit", "enthusiasm"],
+      "expected_concepts": ["skills", "experience", "value", "contribute"]
+    },
+    {
+      "id": 5,
+      "question": "Tell me about a challenging project you worked on.",
+      "category": "HR",
+      "key_points": ["problem description", "your approach", "actions taken", "outcome and learning"],
+      "expected_concepts": ["challenge", "approach", "solution", "result", "learning"]
+    },
+    {
+      "id": 6,
+      "question": "How do you handle pressure and tight deadlines?",
+      "category": "HR",
+      "key_points": ["time management", "prioritization", "staying calm", "real example"],
+      "expected_concepts": ["prioritize", "organize", "deadline", "example"]
+    },
+    {
+      "id": 7,
+      "question": "Describe a time you worked in a team.",
+      "category": "HR",
+      "key_points": ["team collaboration", "your role", "conflict resolution", "outcome"],
+      "expected_concepts": ["team", "collaboration", "role", "outcome"]
+    },
+    {
+      "id": 8,
+      "question": "What motivates you in your work?",
+      "category": "HR",
+      "key_points": ["intrinsic motivation", "alignment with role", "examples of driven work"],
+      "expected_concepts": ["motivation", "passion", "drive", "growth"]
+    }
+  ],
+  "software developer": [
+    {
+      "id": 101,
+      "question": "Explain the difference between REST and GraphQL.",
+      "category": "Technical",
+      "key_points": ["REST uses endpoints, GraphQL uses queries", "over/under-fetching", "schema definition", "use cases for each"],
+      "expected_concepts": ["endpoint", "query", "schema", "fetching", "api"]
+    },
+    {
+      "id": 102,
+      "question": "What is the difference between SQL and NoSQL databases?",
+      "category": "Technical",
+      "key_points": ["structured vs unstructured", "ACID properties", "scalability", "use cases"],
+      "expected_concepts": ["relational", "schema", "scalability", "ACID", "document"]
+    },
+    {
+      "id": 103,
+      "question": "Explain Object-Oriented Programming principles.",
+      "category": "Technical",
+      "key_points": ["encapsulation", "inheritance", "polymorphism", "abstraction", "real examples"],
+      "expected_concepts": ["encapsulation", "inheritance", "polymorphism", "abstraction"]
+    },
+    {
+      "id": 104,
+      "question": "What is version control and why is it important?",
+      "category": "Technical",
+      "key_points": ["tracking changes", "collaboration", "branching strategies", "Git workflow"],
+      "expected_concepts": ["git", "branch", "merge", "commit", "collaboration"]
+    },
+    {
+      "id": 105,
+      "question": "Describe the software development lifecycle.",
+      "category": "Technical",
+      "key_points": ["requirements", "design", "development", "testing", "deployment", "maintenance"],
+      "expected_concepts": ["requirements", "design", "development", "testing", "deployment"]
+    },
+    {
+      "id": 106,
+      "question": "What is CI/CD and why is it important?",
+      "category": "Technical",
+      "key_points": ["continuous integration", "continuous deployment", "automated testing", "faster releases"],
+      "expected_concepts": ["integration", "deployment", "automated", "testing", "pipeline"]
+    },
+    {
+      "id": 107,
+      "question": "How would you optimize a slow-performing web application?",
+      "category": "Technical",
+      "key_points": ["profiling", "database optimization", "caching", "code optimization", "CDN"],
+      "expected_concepts": ["profiling", "database", "cache", "optimize", "performance"]
+    },
+    {
+      "id": 108,
+      "question": "Explain microservices architecture and its benefits.",
+      "category": "Technical",
+      "key_points": ["independent services", "scalability", "technology diversity", "complexity tradeoffs"],
+      "expected_concepts": ["service", "independent", "scalable", "api", "deploy"]
+    }
+  ],
+  "data analyst": [
+    {
+      "id": 201,
+      "question": "What is the difference between supervised and unsupervised learning?",
+      "category": "Technical",
+      "key_points": ["labeled vs unlabeled data", "classification/regression", "clustering", "examples of each"],
+      "expected_concepts": ["labeled", "classification", "regression", "clustering", "training"]
+    },
+    {
+      "id": 202,
+      "question": "How do you handle missing data in a dataset?",
+      "category": "Technical",
+      "key_points": ["imputation methods", "deletion strategies", "understanding the cause", "impact on analysis"],
+      "expected_concepts": ["imputation", "mean", "median", "delete", "analysis"]
+    },
+    {
+      "id": 203,
+      "question": "Explain the concept of statistical significance.",
+      "category": "Technical",
+      "key_points": ["p-value", "null hypothesis", "confidence interval", "sample size"],
+      "expected_concepts": ["p-value", "hypothesis", "confidence", "significance", "sample"]
+    },
+    {
+      "id": 204,
+      "question": "What tools and technologies do you use for data analysis?",
+      "category": "Technical",
+      "key_points": ["programming languages", "visualization tools", "database skills", "specific examples"],
+      "expected_concepts": ["python", "sql", "tableau", "pandas", "excel", "visualization"]
+    },
+    {
+      "id": 205,
+      "question": "How would you present complex data findings to non-technical stakeholders?",
+      "category": "Technical",
+      "key_points": ["storytelling", "visualization", "simplification", "actionable insights"],
+      "expected_concepts": ["visualization", "story", "simple", "insight", "chart"]
+    },
+    {
+      "id": 206,
+      "question": "Explain the difference between correlation and causation.",
+      "category": "Technical",
+      "key_points": ["correlation measures relationship", "causation implies cause-effect", "confounding variables", "experimental design"],
+      "expected_concepts": ["correlation", "causation", "relationship", "variable", "experiment"]
+    }
+  ],
+  "business analyst": [
+    {
+      "id": 301,
+      "question": "What is the role of a Business Analyst?",
+      "category": "Technical",
+      "key_points": ["requirements gathering", "stakeholder communication", "process improvement", "bridge between business and IT"],
+      "expected_concepts": ["requirements", "stakeholder", "process", "business", "solution"]
+    },
+    {
+      "id": 302,
+      "question": "How do you gather and document requirements?",
+      "category": "Technical",
+      "key_points": ["interviews", "workshops", "documentation methods", "prioritization"],
+      "expected_concepts": ["interview", "document", "stakeholder", "requirement", "priority"]
+    },
+    {
+      "id": 303,
+      "question": "What is SWOT analysis?",
+      "category": "Technical",
+      "key_points": ["strengths", "weaknesses", "opportunities", "threats", "strategic planning"],
+      "expected_concepts": ["strength", "weakness", "opportunity", "threat", "strategy"]
+    },
+    {
+      "id": 304,
+      "question": "Explain Agile methodology and its benefits.",
+      "category": "Technical",
+      "key_points": ["iterative development", "sprints", "collaboration", "adaptability", "user stories"],
+      "expected_concepts": ["sprint", "iterative", "collaboration", "user story", "backlog"]
+    },
+    {
+      "id": 305,
+      "question": "How do you handle conflicting requirements from different stakeholders?",
+      "category": "Technical",
+      "key_points": ["active listening", "prioritization framework", "negotiation", "documentation"],
+      "expected_concepts": ["prioritize", "negotiate", "stakeholder", "compromise", "communicate"]
+    }
+  ]
+}
