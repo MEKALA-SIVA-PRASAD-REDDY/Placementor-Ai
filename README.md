@@ -386,6 +386,27 @@ GET  /api/mail/students
 POST /api/mail/send
 ```
 
+## Deployment
+
+The backend uses spaCy and scikit-learn, which make its serverless function bundle
+exceed Vercel's 500 MB limit. Deploy the frontend to Vercel and the FastAPI backend
+to Render using the repository-root `render.yaml` Blueprint.
+
+1. In Render, create a Blueprint from this repository and provide `DATABASE_URL`
+   using the PostgreSQL connection string in Render's environment settings.
+2. Render generates `SECRET_KEY`. Set `CORS_ORIGINS` to the exact deployed Vercel
+   origin (for example, `https://your-project.vercel.app`, without a trailing slash).
+3. If TPO email is enabled, set `RESEND_API_KEY` and a sender address verified with
+   Resend as `RESEND_FROM_EMAIL`.
+4. In Vercel, deploy the `frontend` directory and set
+   `VITE_API_URL=https://placementor-api.onrender.com/api` (replace the hostname
+   with the Render service URL).
+5. Redeploy both services after setting environment variables.
+
+The free Render service may sleep when idle and take longer to respond on its first
+request. Its local filesystem is ephemeral; uploaded resumes are not durable across
+service restarts, so production resume storage should use persistent/object storage.
+
 ## Installation and Running
 
 ### Backend Setup

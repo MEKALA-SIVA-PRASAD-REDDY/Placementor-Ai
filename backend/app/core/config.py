@@ -14,6 +14,10 @@ class Settings(BaseSettings):
 
     PROJECT_NAME: str = "PlaceMentor AI"
     API_VERSION: str = "v1"
+    CORS_ORIGINS: str = (
+        "http://localhost:5173,http://localhost:3000,"
+        "http://127.0.0.1:5173"
+    )
     
     # Database
     DATABASE_URL: str = "sqlite:///./placementor.db"
