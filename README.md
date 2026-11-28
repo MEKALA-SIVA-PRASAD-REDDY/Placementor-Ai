@@ -389,27 +389,26 @@ POST /api/mail/send
 ## Deployment
 
 The backend has optional spaCy, scikit-learn, and LanguageTool integrations with
-in-code fallbacks. To deploy the backend on Vercel, import the repository as a
-separate Vercel project and set its **Root Directory** to `backend`. Vercel detects
-the FastAPI application in `app/main.py`; `requirements.txt` intentionally excludes
-the optional heavy ML packages to stay under the serverless function size limit.
-Resume analysis uses its built-in keyword/scoring fallback and interview grammar
-uses basic checks in this deployment.
+in-code fallbacks. The root `vercel.json` configures the frontend and backend as
+Vercel services in one project. The Vercel backend uses `backend/requirements.txt`,
+which intentionally excludes optional heavy ML packages to stay under the serverless
+function size limit. Resume analysis uses its built-in keyword/scoring fallback and
+interview grammar uses basic checks in this deployment.
 
-For the Vercel backend project, configure these environment variables before
-deployment:
+Configure these project environment variables before deployment:
 
 ```text
 DATABASE_URL=<your PostgreSQL connection string>
 SECRET_KEY=<a long random secret>
-CORS_ORIGINS=https://your-frontend.vercel.app
 RESEND_API_KEY=<optional Resend API key>
 RESEND_FROM_EMAIL=<optional sender on a Resend-verified domain>
 ```
 
-Set the Vercel project's Root Directory to `backend`. Deploy the frontend as a
-separate Vercel project rooted at `frontend`, with `VITE_API_URL` set to
-`https://<backend-project>.vercel.app/api`. Uploaded resumes use temporary
+The top-level `/api/*` rewrite exposes the backend API on the same origin; all
+other paths are served by the frontend. The browser client uses `/api` in production
+and `http://localhost:8000/api` in local Vite development. No service binding is
+needed because the frontend calls the public same-origin API route from the browser,
+not the backend from a server-side runtime. Uploaded resumes use temporary
 serverless storage and will not persist; configure object storage before relying
 on resume uploads in production.
 
