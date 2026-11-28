@@ -388,17 +388,43 @@ POST /api/mail/send
 
 ## Deployment
 
-The backend uses spaCy and scikit-learn, which make its serverless function bundle
-exceed Vercel's 500 MB limit. Deploy the frontend to Vercel and the FastAPI backend
-to Render using the repository-root `render.yaml` Blueprint.
+The backend has optional spaCy, scikit-learn, and LanguageTool integrations with
+in-code fallbacks. To deploy the backend on Vercel, import the repository as a
+separate Vercel project and set its **Root Directory** to `backend`. Vercel detects
+the FastAPI application in `app/main.py`; `requirements.txt` intentionally excludes
+the optional heavy ML packages to stay under the serverless function size limit.
+Resume analysis uses its built-in keyword/scoring fallback and interview grammar
+uses basic checks in this deployment.
 
-1. In Render, create a Blueprint from this repository and provide `DATABASE_URL`
+For the Vercel backend project, configure these environment variables before
+deployment:
+
+```text
+DATABASE_URL=<your PostgreSQL connection string>
+SECRET_KEY=<a long random secret>
+CORS_ORIGINS=https://your-frontend.vercel.app
+RESEND_API_KEY=<optional Resend API key>
+RESEND_FROM_EMAIL=<optional sender on a Resend-verified domain>
+```
+
+Set the Vercel project's Root Directory to `backend`. Deploy the frontend as a
+separate Vercel project rooted at `frontend`, with `VITE_API_URL` set to
+`https://<backend-project>.vercel.app/api`. Uploaded resumes use temporary
+serverless storage and will not persist; configure object storage before relying
+on resume uploads in production.
+
+Alternatively, deploy the full optional ML environment to Render using the
+repository-root `render.yaml` Blueprint; it installs `backend/requirements-ml.txt`.
+
+For Render:
+
+1. Create a Blueprint from this repository and provide `DATABASE_URL`
    using the PostgreSQL connection string in Render's environment settings.
-2. Render generates `SECRET_KEY`. Set `CORS_ORIGINS` to the exact deployed Vercel
+2. Render generates `SECRET_KEY`. Set `CORS_ORIGINS` to the exact deployed frontend
    origin (for example, `https://your-project.vercel.app`, without a trailing slash).
 3. If TPO email is enabled, set `RESEND_API_KEY` and a sender address verified with
    Resend as `RESEND_FROM_EMAIL`.
-4. In Vercel, deploy the `frontend` directory and set
+4. Deploy the frontend on Vercel from the `frontend` directory and set
    `VITE_API_URL=https://placementor-api.onrender.com/api` (replace the hostname
    with the Render service URL).
 5. Redeploy both services after setting environment variables.
@@ -417,7 +443,7 @@ From the project root:
 cd backend
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements-ml.txt
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
