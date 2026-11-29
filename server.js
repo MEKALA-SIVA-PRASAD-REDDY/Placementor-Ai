@@ -1,7 +1,7 @@
 import path from 'node:path';
-import { createRequire } from 'node:module';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
+import { createServer as createViteServer } from 'vite';
 import app from './server/app.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -12,14 +12,11 @@ const HOST = '0.0.0.0';
 
 async function startServer() {
   const isProd = process.env.NODE_ENV === 'production';
-  const distDir = path.join(__dirname, 'frontend', 'dist');
+  const distDir = path.join(__dirname, 'dist');
 
   if (!isProd) {
-    const frontendRequire = createRequire(path.join(__dirname, 'frontend', 'package.json'));
-    const viteEntry = frontendRequire.resolve('vite');
-    const { createServer: createViteServer } = await import(pathToFileURL(viteEntry).href);
     const vite = await createViteServer({
-      root: path.join(__dirname, 'frontend'),
+      configFile: path.join(__dirname, 'vite.config.js'),
       server: {
         middlewareMode: true,
         allowedHosts: 'all',

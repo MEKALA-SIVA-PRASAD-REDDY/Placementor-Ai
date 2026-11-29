@@ -6,8 +6,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
-    path.join(__dirname, 'index.html'),
-    path.join(__dirname, 'src/**/*.{js,ts,jsx,tsx}'),
+    path.join(__dirname, 'frontend', 'index.html'),
+    path.join(__dirname, 'frontend', 'src/**/*.{js,ts,jsx,tsx}'),
   ],
   theme: {
     extend: {
@@ -52,23 +52,23 @@ export default {
         border: {
           DEFAULT: '#DEE2E6',
           light: '#F1F3F5',
-        }
+        },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['IBM Plex Mono', 'Consolas', 'monospace'],
       },
       borderRadius: {
-        'sm': '6px',
-        'md': '8px',
-        'lg': '12px',
-        'xl': '16px',
+        sm: '6px',
+        md: '8px',
+        lg: '12px',
+        xl: '16px',
       },
       boxShadow: {
-        'card': '0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
+        card: '0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
         'card-hover': '0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04)',
-        'dropdown': '0 10px 40px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.05)',
-        'modal': '0 20px 60px rgba(0,0,0,0.15), 0 4px 16px rgba(0,0,0,0.05)',
+        dropdown: '0 10px 40px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.05)',
+        modal: '0 20px 60px rgba(0,0,0,0.15), 0 4px 16px rgba(0,0,0,0.05)',
       },
       animation: {
         'fade-in': 'fadeIn 0.3s ease-out',
@@ -106,4 +106,4 @@ export default {
     },
   },
   plugins: [],
-}
+};
