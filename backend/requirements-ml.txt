@@ -1,4 +1,0 @@
--r requirements.txt
-spacy>=3.8.0
-scikit-learn>=1.5.0
-language-tool-python==2.8.1

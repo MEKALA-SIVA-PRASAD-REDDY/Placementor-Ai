@@ -11,35 +11,38 @@ const MockInterview = () => {
   const [transcriptText, setTranscriptText] = useState('');
   const [result, setResult] = useState(null);
   const [localModel, setLocalModel] = useState(null);
+  const [speechError, setSpeechError] = useState('');
   
   // Speech recognition API
   const recognitionRef = useRef(null);
 
   useEffect(() => {
-    // Initialize speech recognition if available
-    if ('webkitSpeechRecognition' in window) {
-      const SpeechRecognition = window.webkitSpeechRecognition;
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
       recognitionRef.current = new SpeechRecognition();
       recognitionRef.current.continuous = true;
       recognitionRef.current.interimResults = true;
 
       recognitionRef.current.onresult = (event) => {
         let finalTranscript = '';
-        let interimTranscript = '';
-        
         for (let i = event.resultIndex; i < event.results.length; ++i) {
           if (event.results[i].isFinal) {
             finalTranscript += event.results[i][0].transcript;
-          } else {
-            interimTranscript += event.results[i][0].transcript;
           }
         }
-        
         if (finalTranscript) {
-          setTranscriptText(prev => prev + ' ' + finalTranscript);
+          setTranscriptText(prev => (prev ? `${prev} ${finalTranscript}` : finalTranscript));
         }
       };
+
+      recognitionRef.current.onerror = () => {
+        setRecording(false);
+        setSpeechError('Microphone input was interrupted. You can type your answer below.');
+      };
     }
+    return () => {
+      recognitionRef.current?.stop();
+    };
   }, []);
 
   useEffect(() => {
@@ -55,6 +58,7 @@ const MockInterview = () => {
       setSession(res.data);
       setResult(null);
       setTranscriptText('');
+      setSpeechError('');
     } catch (err) {
       console.error(err);
     } finally {
@@ -67,8 +71,13 @@ const MockInterview = () => {
       recognitionRef.current?.stop();
       setRecording(false);
     } else {
+      if (!recognitionRef.current) {
+        setSpeechError('Voice recognition is not supported in this browser. Please type your answer below.');
+        return;
+      }
+      setSpeechError('');
       setTranscriptText(''); // Clear previous text
-      recognitionRef.current?.start();
+      recognitionRef.current.start();
       setRecording(true);
     }
   };
@@ -283,6 +292,10 @@ const MockInterview = () => {
               onChange={(e) => setTranscriptText(e.target.value)}
             ></textarea>
           </div>
+
+          {speechError && (
+            <p className="text-sm text-alert">{speechError}</p>
+          )}
 
           <div className="flex justify-between items-center pt-4">
             <button 

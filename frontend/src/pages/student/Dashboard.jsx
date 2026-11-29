@@ -27,10 +27,14 @@ const StudentDashboard = () => {
       try {
         const [readinessRes, drivesRes] = await Promise.all([
           client.get('/readiness/me'),
-          client.get('/drives?status=active')
+          client.get('/drives/eligible').catch(() => client.get('/drives')),
         ]);
+        const openDrives = (drivesRes.data || []).filter((d) =>
+          ['active', 'upcoming'].includes((d.status || '').toLowerCase())
+        );
+        openDrives.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
         setReadiness(readinessRes.data);
-        setDrives(drivesRes.data.slice(0, 3));
+        setDrives(openDrives.slice(0, 3));
       } catch (err) {
         console.error("Failed to fetch student dashboard data", err);
       } finally {
@@ -166,9 +170,11 @@ const StudentDashboard = () => {
                   <div>
                     <h4 className="font-semibold text-ink">{drive.title}</h4>
                     <p className="text-sm font-medium text-primary mt-1">₹{drive.company?.package_lpa} LPA</p>
-                    <p className="text-xs text-ink/60 mt-1">Deadline: {new Date(drive.deadline).toLocaleDateString()}</p>
+                    <p className="text-xs text-ink/60 mt-1">
+                      Deadline: {drive.deadline ? new Date(drive.deadline).toLocaleDateString() : 'TBA'}
+                    </p>
                   </div>
-                  <Link to={`/student/drives/${drive.id}`} className="btn bg-white text-ink text-xs py-1.5 px-3 border border-border hover:border-primary">
+                  <Link to="/student/drives" className="btn bg-white text-ink text-xs py-1.5 px-3 border border-border hover:border-primary">
                     Details
                   </Link>
                 </div>

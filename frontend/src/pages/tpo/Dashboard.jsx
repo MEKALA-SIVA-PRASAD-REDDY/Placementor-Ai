@@ -109,15 +109,15 @@ const TPODashboard = () => {
           <div className="card">
             <h2 className="text-lg font-bold text-ink mb-4 border-b border-border pb-4">Quick Actions</h2>
             <div className="space-y-2">
-              <button className="btn btn-primary w-full justify-start">
+              <Link to="/tpo/companies" className="btn btn-primary w-full justify-start">
                 <Building2 size={18} className="mr-2" /> Add New Company
-              </button>
-              <button className="btn bg-surface-secondary text-ink hover:bg-border w-full justify-start">
+              </Link>
+              <Link to="/tpo/drives" className="btn bg-surface-secondary text-ink hover:bg-border w-full justify-start">
                 <Briefcase size={18} className="mr-2" /> Create Placement Drive
-              </button>
-              <button className="btn bg-surface-secondary text-ink hover:bg-border w-full justify-start">
+              </Link>
+              <Link to="/tpo/reports" className="btn bg-surface-secondary text-ink hover:bg-border w-full justify-start">
                 <FileText size={18} className="mr-2" /> Generate Report
-              </button>
+              </Link>
             </div>
           </div>
         </div>

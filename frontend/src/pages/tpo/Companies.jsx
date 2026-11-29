@@ -6,6 +6,7 @@ const TPOCompanies = () => {
   const [companies, setCompanies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
+  const [editingCompanyId, setEditingCompanyId] = useState(null);
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState('');
   const [formData, setFormData] = useState({
@@ -37,13 +38,34 @@ const TPOCompanies = () => {
     setFormData((current) => ({ ...current, [name]: value }));
   };
 
+  const openCreateForm = () => {
+    setEditingCompanyId(null);
+    setFormData({ name: '', description: '', package_lpa: '', visit_date: '', website: '' });
+    setFormError('');
+    setShowForm(true);
+  };
+
+  const openEditForm = (company) => {
+    setEditingCompanyId(company.id);
+    setFormData({
+      name: company.name || '',
+      description: company.description || '',
+      package_lpa: company.package_lpa ?? '',
+      visit_date: company.visit_date ? String(company.visit_date).slice(0, 10) : '',
+      website: company.website || '',
+    });
+    setFormError('');
+    setShowForm(true);
+  };
+
   const closeForm = () => {
     setShowForm(false);
+    setEditingCompanyId(null);
     setFormError('');
     setFormData({ name: '', description: '', package_lpa: '', visit_date: '', website: '' });
   };
 
-  const handleCreateCompany = async (event) => {
+  const handleSaveCompany = async (event) => {
     event.preventDefault();
     setSaving(true);
     setFormError('');
@@ -52,17 +74,31 @@ const TPOCompanies = () => {
       const payload = {
         name: formData.name.trim(),
         description: formData.description.trim() || null,
-        package_lpa: formData.package_lpa ? Number(formData.package_lpa) : null,
+        package_lpa: formData.package_lpa !== '' ? Number(formData.package_lpa) : null,
         visit_date: formData.visit_date || null,
         website: formData.website.trim() || null,
       };
-      const res = await client.post('/companies/', payload);
-      setCompanies((current) => [res.data, ...current]);
+      if (editingCompanyId) {
+        const res = await client.put(`/companies/${editingCompanyId}`, payload);
+        setCompanies((current) => current.map((c) => (c.id === editingCompanyId ? res.data : c)));
+      } else {
+        const res = await client.post('/companies', payload);
+        setCompanies((current) => [res.data, ...current]);
+      }
       closeForm();
     } catch (err) {
-      setFormError(err.response?.data?.detail || 'Unable to add company. Please try again.');
+      setFormError(err.response?.data?.detail || 'Unable to save company. Please try again.');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleDeleteCompany = async (companyId) => {
+    try {
+      await client.delete(`/companies/${companyId}`);
+      setCompanies((current) => current.filter((c) => c.id !== companyId));
+    } catch (err) {
+      console.error(err);
     }
   };
 
@@ -77,7 +113,7 @@ const TPOCompanies = () => {
           </h1>
           <p className="text-ink/60">Manage recruiting companies and their details.</p>
         </div>
-        <button className="btn btn-primary whitespace-nowrap" onClick={() => setShowForm(true)}>
+        <button type="button" className="btn btn-primary whitespace-nowrap" onClick={openCreateForm}>
           <Plus size={18} className="mr-2" /> Add Company
         </button>
       </div>
@@ -87,7 +123,9 @@ const TPOCompanies = () => {
           <div className="card w-full max-w-2xl" role="dialog" aria-modal="true" aria-labelledby="add-company-title">
             <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
               <div>
-                <h2 id="add-company-title" className="text-xl font-bold text-ink">Add Company</h2>
+                <h2 id="add-company-title" className="text-xl font-bold text-ink">
+                  {editingCompanyId ? 'Edit Company' : 'Add Company'}
+                </h2>
                 <p className="mt-1 text-sm text-ink/60">Enter the company details for placement drives.</p>
               </div>
               <button type="button" className="text-ink/50 hover:text-ink text-2xl leading-none" onClick={closeForm} aria-label="Close form">
@@ -95,7 +133,7 @@ const TPOCompanies = () => {
               </button>
             </div>
 
-            <form onSubmit={handleCreateCompany} className="mt-5 space-y-4">
+            <form onSubmit={handleSaveCompany} className="mt-5 space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="sm:col-span-2 text-sm font-medium text-ink">
                   Company name <span className="text-alert">*</span>
@@ -123,7 +161,7 @@ const TPOCompanies = () => {
               <div className="flex justify-end gap-3 border-t border-border pt-4">
                 <button type="button" className="btn btn-secondary" onClick={closeForm}>Cancel</button>
                 <button type="submit" className="btn btn-primary" disabled={saving}>
-                  {saving ? 'Saving...' : 'Save Company'}
+                  {saving ? 'Saving...' : editingCompanyId ? 'Update Company' : 'Save Company'}
                 </button>
               </div>
             </form>
@@ -150,16 +188,26 @@ const TPOCompanies = () => {
                     <div className="text-xs text-ink/50 truncate max-w-xs">{company.description}</div>
                   </td>
                   <td className="px-6 py-4 font-medium">
-                    ₹{company.package_lpa}
+                    {company.package_lpa != null ? `₹${company.package_lpa}` : '-'}
                   </td>
                   <td className="px-6 py-4 text-ink/60">
                     {company.visit_date ? new Date(company.visit_date).toLocaleDateString() : '-'}
                   </td>
                   <td className="px-6 py-4 text-right space-x-2">
-                    <button className="p-2 text-ink/50 hover:text-primary transition-colors rounded-lg hover:bg-primary-50">
+                    <button
+                      type="button"
+                      className="p-2 text-ink/50 hover:text-primary transition-colors rounded-lg hover:bg-primary-50"
+                      onClick={() => openEditForm(company)}
+                      title="Edit company"
+                    >
                       <Edit2 size={16} />
                     </button>
-                    <button className="p-2 text-ink/50 hover:text-alert transition-colors rounded-lg hover:bg-alert-light">
+                    <button
+                      type="button"
+                      className="p-2 text-ink/50 hover:text-alert transition-colors rounded-lg hover:bg-alert-light"
+                      onClick={() => handleDeleteCompany(company.id)}
+                      title="Delete company"
+                    >
                       <Trash2 size={16} />
                     </button>
                   </td>

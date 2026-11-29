@@ -149,7 +149,7 @@ const Landing = () => {
       {/* Footer */}
       <footer className="border-t border-border bg-white py-12 text-center">
         <p className="text-ink/50 text-sm">
-          Built as a Capstone Project • Powered by React, FastAPI & Local NLP Models
+          Built as a Capstone Project • Powered by React, Node.js & NLP Pipelines
         </p>
       </footer>
     </div>

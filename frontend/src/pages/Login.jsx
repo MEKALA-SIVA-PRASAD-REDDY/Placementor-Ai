@@ -8,6 +8,7 @@ const Login = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showForgotInfo, setShowForgotInfo] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -111,11 +112,21 @@ const Login = () => {
               </label>
             </div>
             <div className="text-sm">
-              <a href="#" className="font-medium text-primary hover:text-primary-dark">
+              <button
+                type="button"
+                onClick={() => setShowForgotInfo((prev) => !prev)}
+                className="font-medium text-primary hover:text-primary-dark"
+              >
                 Forgot password?
-              </a>
+              </button>
             </div>
           </div>
+
+          {showForgotInfo && (
+            <div className="rounded-md border border-primary/20 bg-primary-50 p-3 text-xs text-ink/80">
+              Contact your Training &amp; Placement Officer to reset your account credentials, or register a new account below.
+            </div>
+          )}
 
           <button
             type="submit"
