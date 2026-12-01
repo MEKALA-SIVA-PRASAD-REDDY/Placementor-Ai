@@ -22,6 +22,7 @@
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^1.84.0",
     "multer": "^1.4.5-lts.1",
+    "nodemailer": "^10.6.2",
     "ollama": "^0.6.4",
     "oxlint": "^1.95.0",
     "postcss": "^8.5.34",

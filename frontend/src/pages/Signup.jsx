@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { Mail, Lock, User, AlertCircle, Phone, BookOpen, FileText } from 'lucide-react';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 const Signup = () => {
   const [formData, setFormData] = useState({
@@ -43,7 +44,10 @@ const Signup = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-base py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen flex items-center justify-center bg-base py-12 px-4 sm:px-6 lg:px-8 relative">
+      <div className="fixed top-4 right-4 z-20">
+        <ThemeToggle showLabel />
+      </div>
       <div className="max-w-md w-full space-y-8 card animate-scale-in">
         <div>
           <div className="mx-auto w-12 h-12 bg-primary rounded-xl flex items-center justify-center">

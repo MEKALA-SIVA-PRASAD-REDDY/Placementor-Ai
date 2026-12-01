@@ -29,22 +29,22 @@ import {
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
 const getScoreColor = (score) => {
-  if (score >= 70) return { text: 'text-emerald-600', bg: 'bg-emerald-500', fill: '#10B981', light: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
-  if (score >= 45) return { text: 'text-amber-600', bg: 'bg-amber-500', fill: '#F59E0B', light: 'bg-amber-50 text-amber-700 border-amber-200' };
-  return { text: 'text-red-600', bg: 'bg-red-500', fill: '#EF4444', light: 'bg-red-50 text-red-700 border-red-200' };
+  if (score >= 70) return { text: 'text-success', bg: 'bg-success', fill: '#10B981', light: 'bg-success-light text-success-dark border-success/30' };
+  if (score >= 45) return { text: 'text-warning', bg: 'bg-warning', fill: '#F59E0B', light: 'bg-warning-light text-warning-dark border-warning/30' };
+  return { text: 'text-alert', bg: 'bg-alert', fill: '#EF4444', light: 'bg-alert-light text-alert-dark border-alert/30' };
 };
 
 const VERDICT_CONFIG = {
-  'Strong Match':    { icon: <CheckCircle size={20} />, cls: 'bg-emerald-50 text-emerald-700 border border-emerald-200', label: 'Strong Match' },
-  'Potential Match': { icon: <AlertTriangle size={20} />, cls: 'bg-amber-50 text-amber-700 border border-amber-200', label: 'Potential Match' },
-  'Low Match':       { icon: <XCircle size={20} />, cls: 'bg-red-50 text-red-700 border border-red-200', label: 'Low Match' },
+  'Strong Match':    { icon: <CheckCircle size={20} />, cls: 'bg-success-light text-success-dark border border-success/30', label: 'Strong Match' },
+  'Potential Match': { icon: <AlertTriangle size={20} />, cls: 'bg-warning-light text-warning-dark border border-warning/30', label: 'Potential Match' },
+  'Low Match':       { icon: <XCircle size={20} />, cls: 'bg-alert-light text-alert-dark border border-alert/30', label: 'Low Match' },
 };
 
 // Chip component
 const Chip = ({ label, variant = 'skill' }) => {
   const styles = {
-    skill:    'bg-blue-50 text-blue-700 border border-blue-200',
-    missing:  'bg-red-50 text-red-600 border border-red-200',
+    skill:    'bg-primary-light text-primary-dark border border-primary/30',
+    missing:  'bg-alert-light text-alert-dark border border-alert/30',
   };
   return (
     <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${styles[variant]}`}>
@@ -571,7 +571,7 @@ const ResumeAnalyzer = () => {
             {/* Missing Keywords */}
             <div className="card">
               <h3 className="font-semibold text-ink mb-3 border-b border-border pb-3 flex items-center gap-2">
-                <XCircle size={16} className="text-red-500" />
+                <XCircle size={16} className="text-alert" />
                 Missing Keywords
                 <span className="ml-auto text-xs font-normal text-ink/40 bg-surface-secondary px-2 py-0.5 rounded-full">
                   {(result.missing_keywords || []).length} missing
@@ -586,7 +586,7 @@ const ResumeAnalyzer = () => {
                   ))}
                 </div>
               ) : (
-                <div className="flex items-center gap-2 text-emerald-600 text-sm font-medium">
+                <div className="flex items-center gap-2 text-success text-sm font-medium">
                   <CheckCircle size={16} /> Great — no critical keyword gaps found!
                 </div>
               )}
@@ -608,7 +608,7 @@ const ResumeAnalyzer = () => {
                 ))}
               </ul>
             ) : (
-              <div className="flex items-center gap-3 p-4 bg-emerald-50 rounded-lg text-emerald-700">
+              <div className="flex items-center gap-3 p-4 bg-success-light rounded-lg text-success-dark">
                 <CheckCircle size={20} />
                 <p className="font-medium text-sm">Your resume looks great! No major issues found.</p>
               </div>

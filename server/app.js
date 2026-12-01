@@ -39,6 +39,7 @@ import {
   getGeminiModel,
   isGeminiConfigured,
 } from './gemini.js';
+import { sendBatchEmails, getMailConfigSummary } from './mail.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -84,6 +85,7 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
 app.use((req, res, next) => {
+  res.setHeader('Permissions-Policy', 'camera=(self), microphone=(self)');
   const allowedOrigins = (process.env.CORS_ORIGINS || '')
     .split(',')
     .map((o) => o.trim())
@@ -1834,6 +1836,10 @@ api.get('/readiness/:studentId', (req, res) => {
 // ============================================================================
 // TPO Mail
 // ============================================================================
+api.get('/mail/status', requireRole('tpo'), (_req, res) => {
+  res.json(getMailConfigSummary());
+});
+
 api.get('/mail/students', requireRole('tpo'), (_req, res) => {
   const rows = store.users
     .filter((u) => u.role === 'student')
@@ -1871,20 +1877,9 @@ api.get('/mail/drives', requireRole('tpo'), (_req, res) => {
 });
 
 api.post('/mail/send', requireRole('tpo'), async (req, res) => {
-  const apiKey = (process.env.RESEND_API_KEY || '').trim();
-  const fromEmail = (process.env.RESEND_FROM_EMAIL || '').trim();
-  if (!apiKey) {
-    return res.status(503).json({ detail: 'Resend is not configured: set RESEND_API_KEY.' });
-  }
-  if (!fromEmail) {
-    return res.status(503).json({
-      detail: 'Resend is not configured: set RESEND_FROM_EMAIL to an address on a verified domain.',
-    });
-  }
-
   const { mode = 'custom', subject: rawSubject, message: rawMessage, drive_id, student_ids } = req.body || {};
-  let subject = rawSubject || '';
-  let message = rawMessage || '';
+  let subject = String(rawSubject || '').trim();
+  let message = String(rawMessage || '').trim();
 
   if (mode === 'drive_announcement') {
     const drive = store.drives.find(
@@ -1903,6 +1898,8 @@ api.post('/mail/send', requireRole('tpo'), async (req, res) => {
       `Package: ${pkg}\n` +
       `Application deadline: ${deadline}\n\n` +
       `Sign in to PlaceMentor AI to review the eligibility criteria and apply.`;
+  } else if (!subject || !message) {
+    return res.status(400).json({ detail: 'Subject and message are required.' });
   }
 
   let recipients = store.users.filter((u) => u.role === 'student');
@@ -1918,31 +1915,16 @@ api.post('/mail/send', requireRole('tpo'), async (req, res) => {
   }
 
   const emails = recipients.map((student) => ({
-    from: fromEmail,
-    to: [student.email],
+    to: student.email,
     subject,
     text: `Hello ${student.name},\n\n${message}\n\nTraining and Placement Office`,
   }));
 
   try {
-    const response = await fetch('https://api.resend.com/emails/batch', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(emails),
-    });
-    if (!response.ok) {
-      return res.status(502).json({ detail: `Resend rejected the email batch (HTTP ${response.status}).` });
-    }
-    const payload = await response.json();
-    const sent = Array.isArray(payload.data)
-      ? payload.data.filter((item) => item && !item.error).length
-      : 0;
-    res.json({ sent, recipients: emails.length, mode });
+    const result = await sendBatchEmails(emails);
+    res.json({ sent: result.sent, recipients: result.recipients, mode, provider: result.provider });
   } catch (error) {
-    res.status(502).json({ detail: `Could not connect to Resend: ${error.message}` });
+    res.status(error.status || 502).json({ detail: error.message });
   }
 });
 

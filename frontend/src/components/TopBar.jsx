@@ -3,6 +3,7 @@ import { Bell, User, LogOut, ChevronDown, Menu } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import client from '../api/client';
 import { Link, useNavigate } from 'react-router-dom';
+import { ThemeToggle } from './ThemeToggle';
 
 export const TopBar = ({ onMenuClick, isMenuOpen }) => {
   const { user, logout } = useAuth();
@@ -52,7 +53,8 @@ export const TopBar = ({ onMenuClick, isMenuOpen }) => {
         {/* Breadcrumbs or Page Title could go here based on route */}
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
+        <ThemeToggle />
         <Link to={user?.role === 'tpo' ? '/tpo/dashboard' : '/student/notifications'} className="relative p-2 text-ink/70 hover:bg-surface-secondary rounded-full transition-colors">
           <Bell size={20} />
           {unreadCount > 0 && (

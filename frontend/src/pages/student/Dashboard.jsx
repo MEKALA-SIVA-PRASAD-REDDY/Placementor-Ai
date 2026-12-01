@@ -63,8 +63,8 @@ const StudentDashboard = () => {
 
   const getScoreColor = (score) => {
     if (score >= 80) return 'text-success bg-success/10 border-success/20';
-    if (score >= 60) return 'text-alert-dark bg-alert-light border-alert/20';
-    return 'text-red-600 bg-red-50 border-red-200';
+    if (score >= 60) return 'text-warning-dark bg-warning-light border-warning/20';
+    return 'text-alert-dark bg-alert-light border-alert/20';
   };
 
   return (
@@ -174,7 +174,7 @@ const StudentDashboard = () => {
                       Deadline: {drive.deadline ? new Date(drive.deadline).toLocaleDateString() : 'TBA'}
                     </p>
                   </div>
-                  <Link to="/student/drives" className="btn bg-white text-ink text-xs py-1.5 px-3 border border-border hover:border-primary">
+                  <Link to="/student/drives" className="btn bg-surface text-ink text-xs py-1.5 px-3 border border-border hover:border-primary">
                     Details
                   </Link>
                 </div>

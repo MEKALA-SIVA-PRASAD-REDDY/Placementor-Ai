@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 
 const TPOLayout = lazy(() => import('./layouts/TPOLayout').then((module) => ({ default: module.TPOLayout })));
@@ -25,9 +26,10 @@ const Notifications = lazy(() => import('./pages/student/Notifications'));
 
 function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Suspense fallback={<div className="p-6 text-center text-ink/60">Loading...</div>}>
+    <ThemeProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <Suspense fallback={<div className="p-6 text-center text-ink/60">Loading...</div>}>
           <Routes>
           {/* Public Routes */}
           <Route path="/" element={<Landing />} />
@@ -65,9 +67,10 @@ function App() {
           {/* Fallback */}
           <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </Suspense>
-      </BrowserRouter>
-    </AuthProvider>
+          </Suspense>
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 

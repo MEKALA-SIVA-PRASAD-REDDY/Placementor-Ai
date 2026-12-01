@@ -4,6 +4,62 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --color-base: 247 248 250;
+  --color-ink: 20 24 31;
+  --color-primary: 36 81 184;
+  --color-primary-light: 232 238 251;
+  --color-primary-dark: 26 58 138;
+  --color-primary-50: 238 242 251;
+  --color-primary-100: 212 222 245;
+  --color-primary-600: 29 65 147;
+  --color-secondary: 124 58 237;
+  --color-secondary-50: 245 243 255;
+  --color-success: 30 142 90;
+  --color-success-light: 230 245 238;
+  --color-success-dark: 22 107 67;
+  --color-warning: 184 114 43;
+  --color-warning-light: 253 243 232;
+  --color-warning-dark: 142 88 33;
+  --color-alert: 178 59 59;
+  --color-alert-light: 251 234 234;
+  --color-alert-dark: 138 46 46;
+  --color-surface: 255 255 255;
+  --color-surface-secondary: 241 243 245;
+  --color-surface-tertiary: 233 236 239;
+  --color-border: 222 226 230;
+  --color-border-light: 241 243 245;
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-base: 11 15 25;
+  --color-ink: 241 245 249;
+  --color-primary: 79 125 243;
+  --color-primary-light: 30 46 84;
+  --color-primary-dark: 147 180 255;
+  --color-primary-50: 23 34 59;
+  --color-primary-100: 30 50 92;
+  --color-primary-600: 59 102 219;
+  --color-secondary: 167 139 250;
+  --color-secondary-50: 46 31 86;
+  --color-success: 34 197 94;
+  --color-success-light: 20 58 40;
+  --color-success-dark: 110 231 183;
+  --color-warning: 245 158 11;
+  --color-warning-light: 66 42 16;
+  --color-warning-dark: 252 211 77;
+  --color-alert: 239 68 68;
+  --color-alert-light: 69 24 28;
+  --color-alert-dark: 252 165 165;
+  --color-surface: 17 24 39;
+  --color-surface-secondary: 30 41 59;
+  --color-surface-tertiary: 51 65 85;
+  --color-border: 51 65 85;
+  --color-border-light: 30 41 59;
+}
+
 @layer base {
   *, *::before, *::after {
     box-sizing: border-box;
@@ -21,13 +77,14 @@
 
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    color: #14181F;
-    background-color: #F7F8FA;
+    color: rgb(var(--color-ink));
+    background-color: rgb(var(--color-base));
     line-height: 1.6;
     min-height: 100vh;
     min-height: 100dvh;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
+    transition: background-color 150ms ease, color 150ms ease;
   }
 
   #root {
@@ -36,8 +93,8 @@
   }
 
   ::selection {
-    background-color: #D4DEF5;
-    color: #14181F;
+    background-color: rgb(var(--color-primary-100));
+    color: rgb(var(--color-ink));
   }
 
   input, textarea, select, button {
@@ -54,12 +111,12 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #DEE2E6;
+    background: rgb(var(--color-border));
     border-radius: 3px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #ADB5BD;
+    background: rgb(var(--color-ink) / 0.35);
   }
 }
 
@@ -73,7 +130,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-primary text-white hover:bg-primary-dark focus:ring-primary shadow-sm hover:shadow-md;
+    @apply btn bg-primary text-white hover:bg-primary-600 focus:ring-primary shadow-sm hover:shadow-md;
   }
 
   .btn-secondary {
@@ -81,11 +138,11 @@
   }
 
   .btn-success {
-    @apply btn bg-success text-white hover:bg-success-dark focus:ring-success;
+    @apply btn bg-success text-white hover:brightness-95 focus:ring-success;
   }
 
   .btn-alert {
-    @apply btn bg-alert text-white hover:bg-alert-dark focus:ring-alert;
+    @apply btn bg-alert text-white hover:brightness-95 focus:ring-alert;
   }
 
   .btn-ghost {
@@ -322,7 +379,7 @@
     justify-content: center;
     border: 0;
     border-radius: 0.5rem;
-    color: #14181f;
+    color: rgb(var(--color-ink));
     background: transparent;
   }
 
@@ -366,14 +423,14 @@
     justify-content: center;
     border: 0;
     border-radius: 0.5rem;
-    color: #14181f;
+    color: rgb(var(--color-ink));
     background: transparent;
   }
 
   .mobile-brand {
     min-width: 0;
     gap: 0.5rem;
-    color: #14181f;
+    color: rgb(var(--color-ink));
     font-weight: 700;
     font-size: 1rem;
     white-space: nowrap;

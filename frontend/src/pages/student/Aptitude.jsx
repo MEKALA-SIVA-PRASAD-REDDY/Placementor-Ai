@@ -21,10 +21,10 @@ import client from '../../api/client';
 import { useAuth } from '../../hooks/useAuth';
 
 const SUBJECT_STYLES = {
-  quantitative: 'bg-blue-50 text-blue-700',
-  logical: 'bg-violet-50 text-violet-700',
-  verbal: 'bg-emerald-50 text-emerald-700',
-  'data-interpretation': 'bg-amber-50 text-amber-700',
+  quantitative: 'bg-primary-light text-primary-dark',
+  logical: 'bg-secondary-50 text-secondary',
+  verbal: 'bg-success-light text-success-dark',
+  'data-interpretation': 'bg-warning-light text-warning-dark',
 };
 
 const TABS = [
@@ -480,20 +480,20 @@ const Aptitude = () => {
                     ...current,
                     answers: { ...current.answers, [question.id]: event.target.value },
                   }))}
-                  className="mt-2 w-full rounded-lg border border-border p-3"
+                  className="mt-2 w-full rounded-lg border border-border bg-surface text-ink p-3"
                   aria-label="Enter your answer"
                 />
               </label>
             )}
 
             {session.mode === 'practice' && answered && (
-              <div className={`rounded-lg p-4 text-sm ${selectedIsCorrect ? 'bg-success/10 text-success-dark' : 'bg-amber-50 text-amber-900'}`} aria-live="polite">
+              <div className={`rounded-lg p-4 text-sm ${selectedIsCorrect ? 'bg-success-light text-success-dark' : 'bg-warning-light text-warning-dark'}`} aria-live="polite">
                 <p className="font-bold">{selectedIsCorrect ? 'Correct!' : `Review the solution. Correct answer: ${question.correct_answer}`}</p>
                 <p className="mt-2">{question.explanation}</p>
               </div>
             )}
 
-            {sessionError && <p className="text-sm text-red-700" role="alert">{sessionError}</p>}
+            {sessionError && <p className="text-sm text-alert" role="alert">{sessionError}</p>}
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
               <button
@@ -550,7 +550,7 @@ const Aptitude = () => {
                     aria-current={index === session.current_index ? 'step' : undefined}
                     className={`h-9 rounded-md text-sm border ${
                       index === session.current_index ? 'border-primary ring-2 ring-primary/20' : 'border-border'
-                    } ${isMarked ? 'bg-amber-100 text-amber-900' : isAnswered ? 'bg-emerald-100 text-emerald-800' : 'bg-surface-secondary text-ink/60'}`}
+                    } ${isMarked ? 'bg-warning-light text-warning-dark' : isAnswered ? 'bg-success-light text-success-dark' : 'bg-surface-secondary text-ink/60'}`}
                   >
                     {index + 1}
                   </button>
@@ -588,9 +588,9 @@ const Aptitude = () => {
         </div>
         <div className="space-y-3">
           {result.review.map((item, index) => (
-            <article key={item.id} className={`card border-l-4 ${item.is_correct ? 'border-l-emerald-500' : 'border-l-red-500'}`}>
+            <article key={item.id} className={`card border-l-4 ${item.is_correct ? 'border-l-success' : 'border-l-alert'}`}>
               <div className="flex items-start gap-3">
-                {item.is_correct ? <CheckCircle className="text-emerald-600 shrink-0" size={19} /> : <X className="text-red-600 shrink-0" size={19} />}
+                {item.is_correct ? <CheckCircle className="text-success shrink-0" size={19} /> : <X className="text-alert shrink-0" size={19} />}
                 <div>
                   <p className="text-xs text-ink/50">Question {index + 1} · {item.difficulty} · {item.subtopic}</p>
                   <h2 className="font-semibold text-ink mt-1">{item.question}</h2>
@@ -658,7 +658,7 @@ const Aptitude = () => {
         {topicLoading ? (
           <div className="card flex items-center gap-2 text-ink/60" role="status"><LoaderCircle className="animate-spin" size={18} /> Loading topic lesson…</div>
         ) : topicError ? (
-          <div className="card text-red-700" role="alert">{topicError}</div>
+          <div className="card text-alert" role="alert">{topicError}</div>
         ) : topic && lesson ? (
           <>
             <header className="card flex flex-wrap items-center justify-between gap-4">
@@ -704,7 +704,7 @@ const Aptitude = () => {
             )}
 
             {!topic.question_count && (
-              <p className="card text-sm text-amber-900 bg-amber-50" role="status">
+              <p className="card text-sm text-warning-dark bg-warning-light" role="status">
                 The learning outline is available; this topic does not have questions in the current bank yet. No question count is estimated or invented.
               </p>
             )}
@@ -731,7 +731,7 @@ const Aptitude = () => {
                   <h2 className="text-lg font-bold text-ink">Core concepts</h2>
                   {lesson.concepts.map((concept, index) => <p key={concept} className="text-sm leading-6 text-ink/80"><strong>{index + 1}.</strong> {concept}</p>)}
                   {lesson.content_status !== 'curated' && (
-                    <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+                    <p className="rounded-lg bg-warning-light p-3 text-sm text-warning-dark">
                       This topic has a starter learning outline. Topic-specific lessons and verified question explanations will improve as the question bank is expanded.
                     </p>
                   )}
@@ -766,7 +766,7 @@ const Aptitude = () => {
                     <article key={`${example.question}-${index}`} className="rounded-lg border border-border p-4">
                       <p className="text-xs uppercase text-ink/50">Original practice example {index + 1}</p>
                       <p className="font-medium text-ink mt-2">{example.question}</p>
-                      <p className="text-sm text-emerald-700 mt-3"><strong>Answer:</strong> {example.answer}</p>
+                      <p className="text-sm text-success-dark mt-3"><strong>Answer:</strong> {example.answer}</p>
                       {example.steps.map((step) => <p key={step} className="text-sm leading-6 text-ink/70 mt-2">{step}</p>)}
                       <p className="text-xs text-ink/40 mt-3">{example.provenance}</p>
                     </article>
@@ -797,12 +797,12 @@ const Aptitude = () => {
           </h1>
           <p className="text-sm text-ink/60 mt-1">Learn by topic, practice with feedback, and track your placement preparation.</p>
         </div>
-        <button type="button" onClick={() => setShowBookmarks(true)} className="btn bg-white border border-border text-ink btn-sm inline-flex items-center gap-2">
+        <button type="button" onClick={() => setShowBookmarks(true)} className="btn bg-surface border border-border text-ink btn-sm inline-flex items-center gap-2">
           <Bookmark size={16} /> Bookmarks ({bookmarks.length})
         </button>
       </header>
 
-      {pageError && <p className="text-sm text-red-700" role="alert">{pageError}</p>}
+      {pageError && <p className="text-sm text-alert" role="alert">{pageError}</p>}
 
       <section className="grid grid-cols-2 xl:grid-cols-5 gap-3" aria-label="Learning statistics">
         {[
@@ -861,14 +861,14 @@ const Aptitude = () => {
             <select
               value={testConfig.subject_id}
               onChange={(event) => setTestConfig((current) => ({ ...current, subject_id: event.target.value, topic_id: '' }))}
-              className="mt-1 w-full rounded-lg border border-border bg-white p-2.5"
+              className="mt-1 w-full rounded-lg border border-border bg-surface text-ink p-2.5"
             >
               {subjects.map((subject) => <option key={subject.id} value={subject.id}>{subject.name}</option>)}
             </select>
           </label>
           <label className="block text-sm">
             <span className="font-medium text-ink">Topic (optional)</span>
-            <select value={testConfig.topic_id} onChange={(event) => setTestConfig((current) => ({ ...current, topic_id: event.target.value }))} className="mt-1 w-full rounded-lg border border-border bg-white p-2.5">
+            <select value={testConfig.topic_id} onChange={(event) => setTestConfig((current) => ({ ...current, topic_id: event.target.value }))} className="mt-1 w-full rounded-lg border border-border bg-surface text-ink p-2.5">
               <option value="">All topics in subject</option>
               {configTopics.map((topic) => <option key={topic.id} value={topic.id}>{topic.name} ({topic.question_count})</option>)}
             </select>
@@ -876,23 +876,23 @@ const Aptitude = () => {
           <div className="grid grid-cols-2 gap-3">
             <label className="block text-sm">
               <span className="font-medium text-ink">Difficulty</span>
-              <select value={testConfig.difficulty} onChange={(event) => setTestConfig((current) => ({ ...current, difficulty: event.target.value }))} className="mt-1 w-full rounded-lg border border-border bg-white p-2.5">
+              <select value={testConfig.difficulty} onChange={(event) => setTestConfig((current) => ({ ...current, difficulty: event.target.value }))} className="mt-1 w-full rounded-lg border border-border bg-surface text-ink p-2.5">
                 <option value="all">All levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option>
               </select>
             </label>
             <label className="block text-sm">
               <span className="font-medium text-ink">Company filter</span>
-              <select value={testConfig.exam} onChange={(event) => setTestConfig((current) => ({ ...current, exam: event.target.value }))} className="mt-1 w-full rounded-lg border border-border bg-white p-2.5">
+              <select value={testConfig.exam} onChange={(event) => setTestConfig((current) => ({ ...current, exam: event.target.value }))} className="mt-1 w-full rounded-lg border border-border bg-surface text-ink p-2.5">
                 <option value="general-placement">General placement</option><option value="tcs-nqt">TCS NQT</option><option value="infosys">Infosys</option><option value="wipro">Wipro</option><option value="accenture">Accenture</option><option value="other-service-based">Other service-based</option>
               </select>
             </label>
             <label className="block text-sm">
               <span className="font-medium text-ink">Questions (max 50)</span>
-              <input type="number" min="1" max="50" value={testConfig.count} onChange={(event) => setTestConfig((current) => ({ ...current, count: Math.min(50, Math.max(1, Number(event.target.value) || 1)) }))} className="mt-1 w-full rounded-lg border border-border bg-white p-2.5" />
+              <input type="number" min="1" max="50" value={testConfig.count} onChange={(event) => setTestConfig((current) => ({ ...current, count: Math.min(50, Math.max(1, Number(event.target.value) || 1)) }))} className="mt-1 w-full rounded-lg border border-border bg-surface text-ink p-2.5" />
             </label>
             <label className="block text-sm">
               <span className="font-medium text-ink">Minutes</span>
-              <input type="number" min="1" max="240" value={testConfig.minutes} onChange={(event) => setTestConfig((current) => ({ ...current, minutes: Math.min(240, Math.max(1, Number(event.target.value) || 1)) }))} className="mt-1 w-full rounded-lg border border-border bg-white p-2.5" />
+              <input type="number" min="1" max="240" value={testConfig.minutes} onChange={(event) => setTestConfig((current) => ({ ...current, minutes: Math.min(240, Math.max(1, Number(event.target.value) || 1)) }))} className="mt-1 w-full rounded-lg border border-border bg-surface text-ink p-2.5" />
             </label>
           </div>
           <div className="flex flex-wrap gap-2 pt-1">
@@ -914,7 +914,7 @@ const Aptitude = () => {
               exam: testConfig.exam,
             })} className="btn btn-primary btn-sm">Start timed test</button>
           </div>
-          {sessionError && <p className="text-xs text-red-700" role="alert">{sessionError}</p>}
+          {sessionError && <p className="text-xs text-alert" role="alert">{sessionError}</p>}
         </section>
       </section>
 
@@ -977,13 +977,13 @@ const Aptitude = () => {
         <div className="grid grid-cols-1 md:grid-cols-[1fr_190px_160px] gap-2">
           <label className="relative">
             <Search size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink/40" />
-            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search topics and subtopics" className="w-full rounded-lg border border-border bg-white py-2.5 pl-9 pr-3 text-sm" />
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search topics and subtopics" className="w-full rounded-lg border border-border bg-surface text-ink py-2.5 pl-9 pr-3 text-sm" />
           </label>
-          <select aria-label="Filter by subject" value={subjectFilter} onChange={(event) => setSubjectFilter(event.target.value)} className="rounded-lg border border-border bg-white px-3 py-2.5 text-sm">
+          <select aria-label="Filter by subject" value={subjectFilter} onChange={(event) => setSubjectFilter(event.target.value)} className="rounded-lg border border-border bg-surface text-ink px-3 py-2.5 text-sm">
             <option value="all">All subjects</option>
             {subjects.map((subject) => <option key={subject.id} value={subject.id}>{subject.name}</option>)}
           </select>
-          <select aria-label="Filter by difficulty" value={difficultyFilter} onChange={(event) => setDifficultyFilter(event.target.value)} className="rounded-lg border border-border bg-white px-3 py-2.5 text-sm">
+          <select aria-label="Filter by difficulty" value={difficultyFilter} onChange={(event) => setDifficultyFilter(event.target.value)} className="rounded-lg border border-border bg-surface text-ink px-3 py-2.5 text-sm">
             <option value="all">All difficulties</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option>
           </select>
         </div>

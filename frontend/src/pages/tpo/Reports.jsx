@@ -75,10 +75,10 @@ const TPOReports = () => {
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={branchData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
-                <XAxis dataKey="name" axisLine={false} tickLine={false} />
-                <YAxis allowDecimals={false} axisLine={false} tickLine={false} />
-                <Tooltip cursor={{ fill: '#F7F8FA' }} contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgb(var(--color-border))" />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: 'rgb(var(--color-ink) / 0.65)', fontSize: 12 }} />
+                <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: 'rgb(var(--color-ink) / 0.65)', fontSize: 12 }} />
+                <Tooltip cursor={{ fill: 'rgb(var(--color-ink) / 0.06)' }} contentStyle={{ backgroundColor: 'rgb(var(--color-surface))', color: 'rgb(var(--color-ink))', borderRadius: '8px', border: '1px solid rgb(var(--color-border))', boxShadow: '0 4px 12px rgb(0 0 0 / 0.15)' }} />
                 <Legend />
                 <Bar dataKey="total" name="Total Students" fill="#94A3B8" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="placed" name="Placed Students" fill="#2451B8" radius={[4, 4, 0, 0]} />
@@ -92,10 +92,10 @@ const TPOReports = () => {
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={branchData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E2E8F0" />
-                <XAxis dataKey="name" axisLine={false} tickLine={false} />
-                <YAxis domain={[0, 100]} axisLine={false} tickLine={false} />
-                <Tooltip contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgb(var(--color-border))" />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: 'rgb(var(--color-ink) / 0.65)', fontSize: 12 }} />
+                <YAxis domain={[0, 100]} axisLine={false} tickLine={false} tick={{ fill: 'rgb(var(--color-ink) / 0.65)', fontSize: 12 }} />
+                <Tooltip contentStyle={{ backgroundColor: 'rgb(var(--color-surface))', color: 'rgb(var(--color-ink))', borderRadius: '8px', border: '1px solid rgb(var(--color-border))', boxShadow: '0 4px 12px rgb(0 0 0 / 0.15)' }} />
                 <Line type="monotone" dataKey="score" name="Avg Score (%)" stroke="#10B981" strokeWidth={3} dot={{ r: 6, fill: '#10B981', strokeWidth: 2, stroke: '#fff' }} activeDot={{ r: 8 }} />
               </LineChart>
             </ResponsiveContainer>

@@ -39,9 +39,14 @@ npm install
 Copy `.env.example` to `.env` (gitignored) and set any secrets you want to enable:
 
 ```env
+SECRET_KEY=
 GEMINI_API_KEY=
 OLLAMA_API_KEY=
-SECRET_KEY=
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_USER=
+SMTP_PASS=
+SMTP_FROM_EMAIL=
 RESEND_API_KEY=
 RESEND_FROM_EMAIL=
 ```
@@ -67,9 +72,9 @@ npm run lint
 
 ## Vercel Single-Project Deployment
 
-`vercel.json` builds the frontend via `npm run build` into `dist/` and routes `/api/*` to `api/index.js` on the same origin. Add `GEMINI_API_KEY` (and optional `OLLAMA_API_KEY`, `SECRET_KEY`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`) in Vercel Project Environment Variables before deploying.
+`vercel.json` builds the frontend via `npm run build` into `dist/` and routes `/api/*` to `api/index.js` on the same origin. Add `SECRET_KEY` and `GEMINI_API_KEY` (plus `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM_EMAIL` for TPO Mail, or optional `OLLAMA_API_KEY`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`) in Vercel Project Environment Variables before deploying.
 
 ## Seeded Test Accounts
 
 - **TPO**: `tpo@placementor.ai` / `password123`
-- **Students**: `rahul@example.com`, `priya@example.com`, `amit@example.com`, `neha@example.com`, `vikram@example.com` / `password123`
+- **Students**: `rahul@example.com`, `priya@example.com`, `heyrock13@gmail.com`, `amit@example.com`, `neha@example.com`, `vikram@example.com` / `password123`

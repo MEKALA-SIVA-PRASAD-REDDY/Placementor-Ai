@@ -17,6 +17,30 @@ export default defineConfig({
   build: {
     outDir: path.join(__dirname, 'dist'),
     emptyOutDir: true,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react-vendor',
+              test: /node_modules[\\/](react|react-dom|react-router|react-router-dom)[\\/]/,
+            },
+            {
+              name: 'd3-vendor',
+              test: /node_modules[\\/]d3-[^\\/]+[\\/]/,
+            },
+            {
+              name: 'charts-vendor',
+              test: /node_modules[\\/](recharts|victory-)[\\/]/,
+            },
+            {
+              name: 'utils-vendor',
+              test: /node_modules[\\/](axios|lucide-react|react-markdown|remark-|unified|mdast-|micromark)[\\/]/,
+            },
+          ],
+        },
+      },
+    },
   },
   server: {
     host: '0.0.0.0',

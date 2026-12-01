@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Target, Video, MessageSquare, BarChart } from 'lucide-react';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 const Landing = () => {
   return (
@@ -13,7 +14,8 @@ const Landing = () => {
             </div>
             <span className="font-bold text-xl tracking-tight text-ink">PlaceMentor AI</span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <ThemeToggle showLabel />
             <Link to="/login" className="text-sm font-medium text-ink hover:text-primary transition-colors">
               Sign In
             </Link>
@@ -56,7 +58,7 @@ const Landing = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-ink mb-4">Master Every Round with AI</h2>
@@ -100,7 +102,7 @@ const Landing = () => {
       {/* For TPOs Section */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="card bg-ink text-white overflow-hidden relative !p-0">
+          <div className="card bg-[#14181F] dark:bg-surface border border-border/40 text-white overflow-hidden relative !p-0">
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary rounded-full filter blur-[100px] opacity-20 translate-x-1/2 -translate-y-1/2"></div>
             
             <div className="grid grid-cols-1 lg:grid-cols-2">
@@ -122,7 +124,7 @@ const Landing = () => {
                     </div>
                   </li>
                 </ul>
-                <Link to="/signup" className="btn bg-white text-ink hover:bg-surface-secondary py-3 px-6 inline-flex">
+                <Link to="/signup" className="btn bg-white text-[#14181F] hover:bg-slate-100 py-3 px-6 inline-flex">
                   Create TPO Account
                 </Link>
               </div>
@@ -147,7 +149,7 @@ const Landing = () => {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border bg-white py-12 text-center">
+      <footer className="border-t border-border bg-surface py-12 text-center">
         <p className="text-ink/50 text-sm">
           Built as a Capstone Project • Powered by React, Node.js & NLP Pipelines
         </p>

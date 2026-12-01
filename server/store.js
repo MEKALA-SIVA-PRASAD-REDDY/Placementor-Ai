@@ -60,6 +60,7 @@ export function seedStore() {
   const seedStudents = [
     { name: 'Rahul Sharma', email: 'rahul@example.com', roll: 'CS2001', branch: 'Computer Science', cgpa: 8.5 },
     { name: 'Priya Patel', email: 'priya@example.com', roll: 'CS2002', branch: 'Computer Science', cgpa: 9.1 },
+    { name: 'Heyrock', email: 'heyrock13@gmail.com', roll: 'CS2003', branch: 'Computer Science', cgpa: 8.0 },
     { name: 'Amit Kumar', email: 'amit@example.com', roll: 'IT2001', branch: 'Information Technology', cgpa: 7.8 },
     { name: 'Neha Singh', email: 'neha@example.com', roll: 'EC2001', branch: 'Electronics', cgpa: 8.2 },
     { name: 'Vikram Reddy', email: 'vikram@example.com', roll: 'ME2001', branch: 'Mechanical', cgpa: 7.5 },
